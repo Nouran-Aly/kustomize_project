@@ -1,0 +1,42 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namePrefix: staging-
+
+namespace: notes-staging
+
+resources:
+  - ../../base
+
+commonLabels:
+  environment: staging
+
+configMapGenerator:
+  - name: backend-config
+    envs:
+      - configmap.env
+  - name: frontend-config
+    envs:
+      - configmap.env
+
+secretGenerator:
+  - name: backend-secret
+    literals:
+      - DB_PASSWORD=staging-placeholder-password
+      - API_KEY=staging-placeholder-key
+
+patches:
+  - path: replica-patch.json
+    target:
+      kind: Deployment
+      name: notes-backend
+  - path: replica-patch.json
+    target:
+      kind: Deployment
+      name: notes-frontend
+
+images:
+  - name: nginx
+    newTag: latest
+  - name: nginx
+    newTag: latest

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: notes-frontend
+  labels:
+    app: notes-frontend
+    tier: frontend
+spec:
+  selector:
+    app: notes-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+      protocol: TCP
+  type: ClusterIP
